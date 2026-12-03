@@ -41,6 +41,21 @@ python -m research.build_trial
 
 No installs, credentials or cloud accounts are needed for these experiments when the prerequisites are already available. They use self-authored synthetic data and temporary directories. Do not treat the fixture staging code as a general-purpose exporter or run untrusted code through it.
 
+## Experimental portable workspace
+
+A separate, runnable research demonstrator is available in [research/portable_workspace](research/portable_workspace/README.md). It preserves the original reference implementation and explores regular-file images, revision-aware live/pinned worlds, explicit branching and reconciliation, persistent memberships, operation ancestry, and consumer-defined dependencies. The local demonstrator passed 39 tests; it is not a mounted filesystem or a selected production format.
+
+```sh
+cd research/portable_workspace
+python make_demo.py sample.img --sample
+python -B -m unittest discover -v
+python make_demo.py demo.img
+python consumer.py demo.img merged consumer-flexible.json prepared --allow rate hours
+python estimate.py prepared
+```
+
+Expected estimate: `120.00`. A path-specific consumer rejects the same split world. SQLite and an explicit conventional path mapping match the reported application result. A falsely labeled input can still pass structural validation and yield a wrong estimate. The shared catalog remains a failure point; authority, concurrency, native OS integration and physical crash recovery are unqualified. Use only disposable regular files; never physical devices. See the demonstrator guide for limitations and reproducible scenarios.
+
 ## What has been demonstrated
 
 Fresh local verification on Python 3.13.5, Linux: all 16 unit tests passed, all four research programs completed with their assertions satisfied, and Python compilation checks passed. Independent review, CI qualification and production behavior remain unestablished.
@@ -70,7 +85,7 @@ The manifest binds exact logical paths, artifact references and digests. It does
 
 Preserve negative results, compare simpler alternatives, and distinguish source, test, deployment and actual behavior. Prefer interoperable existing mechanisms over unnecessary new infrastructure. Read [AGENTS.md](AGENTS.md) before making contributions; use reviewable branches and pull requests.
 
-SFS's next practical frontier is a bounded read-only provider interface and a fair comparison with ordinary content-addressed workspace manifests. No particular backend or private application is a required dependency.
+The research frontiers are interchangeable providers and the integrated portable workspace, compared against conventional storage and explicit manifests. Native disk-format and operating-system qualification remain future milestones. No particular backend or private application is a required dependency.
 
 ## Licensing
 
