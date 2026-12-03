@@ -2,47 +2,76 @@
 
 **A filesystem could be something that uses storage, rather than something that storage contains.**
 
-SFS is an identity-neutral research project exploring independently defined information environments, changeable physical realizations, observer-relative organization and consumer-driven integration. It is not quantum storage, a production filesystem, or a claim of general intelligence.
+SFS is an identity-neutral research project exploring independently defined information environments, observer-relative organization, adaptive virtual storage and consumer-driven integration.
 
-Think of a virtual hard drive as a portable information environment. SFS asks whether the environment can retain its identity while its supporting storage, organization and implementation change. A second question is whether different observers can see different useful organizations of the same information. A third asks how independently developed systems might discover and combine relevant information without individually prescribed connections.
+Imagine a virtual drive whose identity and organization are not tied to one disk image or machine. Different consumers could organize the same artifacts differently, and a saved workspace could be reconstructed using different physical locations. SFS investigates whether those ideas are useful together, and where existing technologies are sufficient.
 
-## Research directions
+## Project status
 
-- **Independent existence:** identity, content commitments, distributed or generative realization, adaptive capacity, continuity and recovery.
-- **Organizational worlds:** versioned namespaces, contextual manifestation, alternative interpretations, isolated changes and reconciliation.
-- **Consumer-driven integration:** independent producers and consumers, directed semantic bridges, non-destructive consumption and separately verified functional effects.
-- **Virtual arrays (V-RAID):** compose logical information environments; physical RAID and erasure coding are optional realization strategies, not the definition of a functional domain.
+Early executable research foundation. Not a production filesystem, mounted drive, storage service, security sandbox or proof of artificial general intelligence. The name is a metaphor, not a claim about quantum storage.
 
-None requires the others. Conventional databases, virtual storage and retrieval are important competing baselines.
+| Research direction | Current scope |
+| --- | --- |
+| Storage-independent existence | Versioned artifact references and exact content commitments; portable snapshot descriptors and trusted local resolution |
+| Organizational worlds | Read-only consumer-relative logical paths, directed domain bridges, bound snapshots |
+| Consumer-driven integration | Declared tag matching and explicit selection only; autonomous semantic consumption is exploratory |
+| V-RAID | Research into composable information environments; physical redundancy, distributed placement and recovery are separate concerns |
 
-## Start here
+The current reference implementation uses Python's standard library. It has no required external service or private ecosystem dependency. A trusted caller supplies access scope and file locators. It does not authenticate principals, enforce filesystem confinement, guarantee durable storage, or execute arbitrary consumer code.
 
-- [Architecture and boundaries](architecture/MODEL.md)
-- [Exploratory research and prior art](research/FOUNDATIONS.md)
-- [Evidence and reproducibility](research/EVIDENCE.md)
-- [Reference model](sfs/model.py)
+## Quick start
 
-With Python 3.10+ (verified with 3.13.5), from the repository root:
+From the repository root, with Python 3.10 or later:
 
-    python -m unittest discover -s tests -v
-    python research/overlap.py
+```sh
+python -m unittest discover -s tests -v
+python -m research.overlap
+python -m research.selection_baseline
+```
 
-The model is an in-memory, read-only projection and exact-byte resolution experiment. It does not mount a filesystem, authenticate principals, negotiate actual capacity, execute consumer code, or demonstrate live integration.
+Two additional synthetic experiments require existing Linux tools:
 
-## Scientific posture
+```sh
+# Requires GNU grep
+python -m research.workspace_trial
 
-Preserve failed experiments, source commitments, precise scope and alternatives. Distinguish a specification, executable model, actual storage behavior and deployed system. No claim of architectural novelty or superiority is established. No external service or private ecosystem is required. Licensing for reuse or distribution remains an owner decision; no open-source license is implied by visibility.
+# Requires GNU Make and a C compiler
+python -m research.build_trial
+```
 
-## Bound snapshot follow-up
+No installs, credentials or cloud accounts are needed for these experiments when the prerequisites are already available. They use self-authored synthetic data and temporary directories. Do not treat the fixture staging code as a general-purpose exporter or run untrusted code through it.
 
-See [bound views and the relational baseline](research/BOUND_VIEWS.md). A second reference interface captures path, reference and digest and reads actual trusted local files. Twelve local tests pass; the relational baseline matches all 384 tested selections. No authenticated security boundary or architectural superiority is established.
+## What has been demonstrated
 
-    python -m research.selection_baseline
+Fresh local verification on Python 3.13.5, Linux: all 16 unit tests passed, all four research programs completed with their assertions satisfied, and Python compilation checks passed. Independent review, CI qualification and production behavior remain unestablished.
 
-## Temporary workspace trial
+| Experiment | Observation and limitation |
+| --- | --- |
+| [22: Local/global compatibility](research/FOUNDATIONS.md) | Eight locally compatible configurations, four globally feasible. A SQLite join reproduces the result. |
+| [23: Relational selection](research/BOUND_VIEWS.md) | All 384 selections match an ordinary SQLite query. No unique selection advantage established. |
+| [24: Ordinary application](research/WORKSPACE_TRIAL.md) | GNU grep consumes temporary projected trees; direct access gives identical matches with less copying. Already exported bytes survive scope revocation. |
+| [25: Portable workspace](research/BUILD_TRIAL.md) | A fresh process reconstructs saved manifests after provider relocation and compiles two C application versions. Ordinary copies match the results; live links change with their source. A missing dependency prevents a validly selected workspace from building. |
 
-See [ordinary application comparison and export lifetime](research/WORKSPACE_TRIAL.md). With GNU grep on Linux, run `python -m research.workspace_trial`. The experiment compares a temporary projected directory with direct access, including alias semantics and the limits of revoking already-delivered information.
+These are bounded observations, not general performance, security or architectural-superiority claims. Earlier exploratory studies are inventoried in [evidence and reproducibility](research/EVIDENCE.md); their original private records are not included.
 
-## Portable snapshot and dependency build
+## Architecture and source
 
-The [manifest module](sfs/manifest.py) supports canonical snapshot descriptors verified against a separately trusted digest. See [Experiment 25](research/BUILD_TRIAL.md) for actual GNU Make/C builds, relocation, ordinary-copy and symlink comparisons, and a missing-dependency counterexample. Run `python -m research.build_trial` on Linux with GNU Make and a C compiler. Sixteen local unit tests pass. This remains a trusted reference interface, not a native filesystem or sandbox. See also [StoreOne source inspection](research/STOREONE.md) for a realization-layer precedent.
+- [Candidate architecture and boundaries](architecture/MODEL.md)
+- [Research foundations and prior art](research/FOUNDATIONS.md)
+- [Projection reference model](sfs/model.py)
+- [Bound snapshot and trusted local file reader](sfs/snapshot.py)
+- [Canonical snapshot manifest](sfs/manifest.py)
+- [Regression tests](tests/)
+- [StoreOne source assessment](research/STOREONE.md) — optional storage-adapter precedent, not an integrated dependency
+
+The manifest binds exact logical paths, artifact references and digests. It does not identify the physical provider or grant authority. Its expected digest must come from a trusted independent source. A valid namespace does not guarantee that its content is available, that its dependencies are complete, or that a consumer is allowed to execute it.
+
+## Research principles and contributions
+
+Preserve negative results, compare simpler alternatives, and distinguish source, test, deployment and actual behavior. Prefer interoperable existing mechanisms over unnecessary new infrastructure. Read [AGENTS.md](AGENTS.md) before making contributions; use reviewable branches and pull requests.
+
+SFS's next practical frontier is a bounded read-only provider interface and a fair comparison with ordinary content-addressed workspace manifests. No particular backend or private application is a required dependency.
+
+## Licensing
+
+Licensing for reuse or distribution remains an owner decision. Public visibility does not itself grant an open-source license.
