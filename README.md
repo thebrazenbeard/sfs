@@ -54,6 +54,10 @@ Fresh local verification on Python 3.13.5, Linux: all 16 unit tests passed, all 
 
 These are bounded observations, not general performance, security or architectural-superiority claims. Earlier exploratory studies are inventoried in [evidence and reproducibility](research/EVIDENCE.md); their original private records are not included.
 
+### External custody follow-up
+
+A bounded [external custody experiment](research/EXTERNAL_CUSTODY.md) demonstrates stable logical manifests over relocated files using the existing snapshot reader and an ordinary SQLite locator list. Fifteen assertions passed in three matching local runs; identical-byte misattribution remains undetected. This is not automatic custody tracking, authenticated identity, or distributed recovery qualification.
+
 ## Architecture and source
 
 - [Candidate architecture and boundaries](architecture/MODEL.md)
