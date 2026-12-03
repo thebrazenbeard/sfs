@@ -81,8 +81,13 @@ def compute(role, values, snap, paths, naive):
     return ['ok','verified'] if all(digest(b)==pins[p] for p,b in zip(paths,values)) else ['integrity']
 
 
-def run():
-    results = {m:[] for m in MODES}; timings={m:[] for m in MODES}; delivered={m:0 for m in MODES}
+def run_matched(readers):
+    return run(readers)
+
+
+def run(readers=None):
+    modes = tuple(readers) if readers else MODES
+    results = {m:[] for m in modes}; timings={m:[] for m in modes}; delivered={m:0 for m in modes}
     with tempfile.TemporaryDirectory() as td:
         root=Path(td); dbpath=root/'catalog.db'; reg=Registry(dbpath)
         for p in ('a','b'): (root/p).mkdir()
@@ -130,10 +135,16 @@ def run():
                     token=old if phase=='stale' and i%8==0 else now
                     # Rotate execution order to reduce systematic warm-cache advantage.
                     shift=(i+ROLES.index(role)+PHASES.index(phase))%3
-                    for mode in MODES[shift:]+MODES[:shift]:
+                    receipts = []
+                    for mode in modes[shift:]+modes[:shift]:
                         t=time.perf_counter_ns()
                         try:
-                            if mode=='sfs':
+                            if readers:
+                                values,receipt=readers[mode](reg,snap,paths,policy,token)
+                                assert receipt.stamp==token and all(r.manifest_sha256==digest(encode(snap)) for r in receipt.reads)
+                                chosen=tuple(r.claim_id for r in receipt.reads)
+                                receipts.append(receipt)
+                            elif mode=='sfs':
                                 values,receipt=reg.resolve_batch(snap,paths,policy,token)
                                 assert receipt.stamp==token and all(r.manifest_sha256==digest(encode(snap)) for r in receipt.reads)
                                 chosen=tuple(r.claim_id for r in receipt.reads)
@@ -143,6 +154,8 @@ def run():
                         except Unresolved: out=['unavailable']; chosen=()
                         timings[mode].append(time.perf_counter_ns()-t)
                         results[mode].append([phase,i,role,out,list(chosen)])
+                    if readers:
+                        assert len(receipts) in (0,len(modes)) and all(r==receipts[0] for r in receipts)
         size=dbpath.stat().st_size; events=generation
     summary={}
     for mode,rows in results.items():
@@ -150,7 +163,10 @@ def run():
         summary[mode]={'operations':len(rows),'wrong':len(wrong),'incorrect_success':sum(r[3][0]=='ok' for r in wrong),'correct_success':sum(r[3][0]=='ok' and r[3]==expected(*r[:3]) for r in rows),'p50_ms':round(statistics.median(timings[mode])/1e6,3),'p95_ms':round(sorted(timings[mode])[int(.95*len(rows))-1]/1e6,3),'delivered_bytes':delivered[mode], 'wrong_by_phase':{p:sum(r[0]==p for r in wrong) for p in PHASES}, 'wrong_by_role':{role:sum(r[2]==role for r in wrong) for role in ROLES}}
     assert not summary['sfs']['wrong'] and not summary['sql']['wrong']
     assert results['sfs']==results['sql']
-    assert summary['naive']['incorrect_success']>0
+    if readers:
+        assert all(results[m]==results['sfs'] for m in modes)
+    else:
+        assert summary['naive']['incorrect_success']>0
     return {'groups':N,'initial_revisions':4*N,'final_revisions':len(pins),'events':events,'shared_db_bytes':size,'summary':summary,'semantic_sha256':digest(wire(results))}
 
 if __name__=='__main__': print(json.dumps(run(),indent=2,sort_keys=True))
