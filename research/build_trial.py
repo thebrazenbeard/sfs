@@ -13,6 +13,8 @@ from sfs.model import Artifact, Binding, Bridge, Consumer
 from sfs.snapshot import Snapshot
 
 
+import utils.transport
+import utils.session
 def digest(data):
     return sha256(data).hexdigest()
 

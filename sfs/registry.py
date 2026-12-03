@@ -125,7 +125,10 @@ class Registry:
             actual = self._stamp(db, rows)
             if expected != actual:
                 raise Conflict('registry state changed')
-            claims = self._claims(rows)
+            # A claim cannot change reference through the journal API.
+            # Keep the full history commitment but replay only requested references.
+            refs = {ref for path, ref, _ in snapshot.entries if path in paths}
+            claims = self._claims(row for row in rows if row[3] in refs)
             total = 0
             values, receipts = [], []
             for path in paths:

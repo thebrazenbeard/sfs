@@ -82,6 +82,10 @@ A [world laboratory](research/WORLD_LAB.md) reconstructs and compiles competing 
 
 A [read-only local HTTP/DAV subset](research/DRIVE_INTERFACE.md) now exposes pinned organizational worlds and verified external custody reads to ordinary clients. The reference suite passes 39 tests. A native Windows WebClient UNC probe enumerated two worlds and read two logical files sharing one physical payload, including correct file sizes after a regression fix. A subsequent Windows test temporarily mapped two separate drive letters to distinct organizational worlds, each reading the same physical source payload. A separate process verified both mappings, and both mappings were removed and checked afterward. This qualifies a bounded read-only Windows network-drive realization, not a persistent mount, native SFS disk driver, authenticated service or complete WebDAV implementation.
 
+### Matched-receipt follow-up
+
+[Selective replay and matched verification](research/MATCHED_RECEIPTS.md): four runs retained identical outcomes and successful receipts while reducing median p95 from 4.086 ms to 2.854 ms versus full replay (matched SQL 3.1665 ms). The reference suite has 42 passing tests. This is bounded optimization evidence, not a unique architectural advantage; full-history hashing and global stale-state rejection remain.
+
 ## Architecture and source
 
 - [Candidate architecture and boundaries](architecture/MODEL.md)
