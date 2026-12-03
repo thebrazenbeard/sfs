@@ -80,7 +80,7 @@ A [world laboratory](research/WORLD_LAB.md) reconstructs and compiles competing 
 
 ### Filesystem-facing interface
 
-A [read-only local HTTP/DAV subset](research/DRIVE_INTERFACE.md) now exposes pinned organizational worlds and verified external custody reads to ordinary clients. The reference suite passes 39 tests. A native Windows WebClient UNC probe enumerated two worlds and read two logical files sharing one physical payload, including correct file sizes after a regression fix. This is a read-only interface prototype through an existing redirector, not a qualified drive-letter mount, native disk driver, authenticated service or complete WebDAV implementation.
+A [read-only local HTTP/DAV subset](research/DRIVE_INTERFACE.md) now exposes pinned organizational worlds and verified external custody reads to ordinary clients. The reference suite passes 39 tests. A native Windows WebClient UNC probe enumerated two worlds and read two logical files sharing one physical payload, including correct file sizes after a regression fix. A subsequent Windows test temporarily mapped two separate drive letters to distinct organizational worlds, each reading the same physical source payload. A separate process verified both mappings, and both mappings were removed and checked afterward. This qualifies a bounded read-only Windows network-drive realization, not a persistent mount, native SFS disk driver, authenticated service or complete WebDAV implementation.
 
 ## Architecture and source
 
