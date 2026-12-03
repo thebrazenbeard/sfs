@@ -78,6 +78,10 @@ The [current batch interface](research/CURRENT_BATCH.md) binds reads to an exact
 
 A [world laboratory](research/WORLD_LAB.md) reconstructs and compiles competing hypotheses, uses prediction disagreement to choose informative synthetic measurements, and preserves unknown hypotheses across custody disruption. Both protected resolution paths agree. This is an authored scientific-inquiry fixture, not autonomous learning or a demonstrated filesystem advantage.
 
+### Filesystem-facing interface
+
+A [read-only local HTTP/DAV subset](research/DRIVE_INTERFACE.md) now exposes pinned organizational worlds and verified external custody reads to ordinary clients. The reference suite passes 38 tests, and a real curl client retrieved both logical paths. This is an interface prototype, not a native mount, authenticated service or complete WebDAV implementation.
+
 ## Architecture and source
 
 - [Candidate architecture and boundaries](architecture/MODEL.md)
