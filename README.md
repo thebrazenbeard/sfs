@@ -38,3 +38,7 @@ Preserve failed experiments, source commitments, precise scope and alternatives.
 See [bound views and the relational baseline](research/BOUND_VIEWS.md). A second reference interface captures path, reference and digest and reads actual trusted local files. Twelve local tests pass; the relational baseline matches all 384 tested selections. No authenticated security boundary or architectural superiority is established.
 
     python -m research.selection_baseline
+
+## Temporary workspace trial
+
+See [ordinary application comparison and export lifetime](research/WORKSPACE_TRIAL.md). With GNU grep on Linux, run `python -m research.workspace_trial`. The experiment compares a temporary projected directory with direct access, including alias semantics and the limits of revoking already-delivered information.
