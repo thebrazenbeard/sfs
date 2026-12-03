@@ -66,6 +66,10 @@ The additive [custody resolver](sfs/custody.py) selects explicitly admitted loca
 
 The [custody registry](sfs/registry.py) journals admission, relocation and retirement independently of world manifests. [A functional recovery trial](research/FUNCTIONAL_RECOVERY.md) executes three calculations across five custody conditions. The 30 reference unit tests pass; the prior custody trial reproduces exactly. An ordinary locator baseline matches all new results. No authenticated admission, distributed durability or automatic discovery is claimed.
 
+### Current-state batch resolution
+
+The [current batch interface](research/CURRENT_BATCH.md) binds reads to an exact registry identity, generation and journal commitment. It rejects stale and divergent custody stamps and returns a complete batch or failure. The reference suite now passes 35 tests, including a two-writer race; prior custody and recovery receipts reproduce exactly. Trusted-caller scope only, not authenticated authorization or distributed transaction qualification.
+
 ## Architecture and source
 
 - [Candidate architecture and boundaries](architecture/MODEL.md)
