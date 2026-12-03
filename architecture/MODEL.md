@@ -40,3 +40,7 @@ The reference slice can be discarded if C provides the same observable benefit w
 - Test heterogeneous providers, lost roots, shared dependencies, changing capacity and recovery guarantees.
 - Treat dynamic composition as a constrained planning problem: pairwise matches need not be globally feasible. Verify each proposed route against actual behavior, not metadata alone.
 - Test changes of consumer understanding on previously unseen unannotated material; separate retrieval quality from reasoning and retained learning.
+
+## Bound snapshot follow-up (candidate)
+
+Use Snapshot.capture and Snapshot.read for the stronger trusted-process snapshot contract described in [bound views](../research/BOUND_VIEWS.md). The original low-level projection/read pair remains a weaker baseline; do not pass externally invented views, catalogs or locators to it. The new interface binds the selected commitment to the path, not to a provider. Authority and trusted locator resolution are still external requirements. Ordinary SQLite selection remains a viable alternative. Coalition composition must not automatically widen the common readable scope.

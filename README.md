@@ -32,3 +32,9 @@ The model is an in-memory, read-only projection and exact-byte resolution experi
 ## Scientific posture
 
 Preserve failed experiments, source commitments, precise scope and alternatives. Distinguish a specification, executable model, actual storage behavior and deployed system. No claim of architectural novelty or superiority is established. No external service or private ecosystem is required. Licensing for reuse or distribution remains an owner decision; no open-source license is implied by visibility.
+
+## Bound snapshot follow-up
+
+See [bound views and the relational baseline](research/BOUND_VIEWS.md). A second reference interface captures path, reference and digest and reads actual trusted local files. Twelve local tests pass; the relational baseline matches all 384 tested selections. No authenticated security boundary or architectural superiority is established.
+
+    python -m research.selection_baseline
