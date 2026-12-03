@@ -62,6 +62,10 @@ A bounded [external custody experiment](research/EXTERNAL_CUSTODY.md) demonstrat
 
 The additive [custody resolver](sfs/custody.py) selects explicitly admitted local custody claims under consumer-specific policies, checks native instance and pinned bytes, and returns a bound read receipt. Ten focused Linux tests passed, including an actual distinct-device replica recovery. See [scope, architecture and limitations](research/OBSERVER_CUSTODY.md). This is a trusted-caller experiment, not a deployed provider, authenticated access system or V-RAID durability qualification.
 
+### Persistent custody and functional recovery
+
+The [custody registry](sfs/registry.py) journals admission, relocation and retirement independently of world manifests. [A functional recovery trial](research/FUNCTIONAL_RECOVERY.md) executes three calculations across five custody conditions. The 30 reference unit tests pass; the prior custody trial reproduces exactly. An ordinary locator baseline matches all new results. No authenticated admission, distributed durability or automatic discovery is claimed.
+
 ## Architecture and source
 
 - [Candidate architecture and boundaries](architecture/MODEL.md)
