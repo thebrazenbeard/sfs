@@ -42,3 +42,7 @@ See [bound views and the relational baseline](research/BOUND_VIEWS.md). A second
 ## Temporary workspace trial
 
 See [ordinary application comparison and export lifetime](research/WORKSPACE_TRIAL.md). With GNU grep on Linux, run `python -m research.workspace_trial`. The experiment compares a temporary projected directory with direct access, including alias semantics and the limits of revoking already-delivered information.
+
+## Portable snapshot and dependency build
+
+The [manifest module](sfs/manifest.py) supports canonical snapshot descriptors verified against a separately trusted digest. See [Experiment 25](research/BUILD_TRIAL.md) for actual GNU Make/C builds, relocation, ordinary-copy and symlink comparisons, and a missing-dependency counterexample. Run `python -m research.build_trial` on Linux with GNU Make and a C compiler. Sixteen local unit tests pass. This remains a trusted reference interface, not a native filesystem or sandbox. See also [StoreOne source inspection](research/STOREONE.md) for a realization-layer precedent.

@@ -44,3 +44,7 @@ The reference slice can be discarded if C provides the same observable benefit w
 ## Bound snapshot follow-up (candidate)
 
 Use Snapshot.capture and Snapshot.read for the stronger trusted-process snapshot contract described in [bound views](../research/BOUND_VIEWS.md). The original low-level projection/read pair remains a weaker baseline; do not pass externally invented views, catalogs or locators to it. The new interface binds the selected commitment to the path, not to a provider. Authority and trusted locator resolution are still external requirements. Ordinary SQLite selection remains a viable alternative. Coalition composition must not automatically widen the common readable scope.
+
+## Portable descriptor and application boundary
+
+The candidate canonical JSON manifest represents a frozen path/reference/digest map independent of current physical locators. Its externally supplied expected hash binds exact descriptor bytes; no authenticated identity, authority, durable history or currentness follows. Keep a separate resolution mapping and legitimate scope. See [Experiment 25](../research/BUILD_TRIAL.md). Explicit dependency closure is not guaranteed by selection. Prefer established staging mechanisms and distinguish pinned copies from live links. Storage adapters should be optional; [StoreOne](../research/STOREONE.md) is a useful precedent, not a required dependency.
