@@ -58,6 +58,10 @@ These are bounded observations, not general performance, security or architectur
 
 A bounded [external custody experiment](research/EXTERNAL_CUSTODY.md) demonstrates stable logical manifests over relocated files using the existing snapshot reader and an ordinary SQLite locator list. Fifteen assertions passed in three matching local runs; identical-byte misattribution remains undetected. This is not automatic custody tracking, authenticated identity, or distributed recovery qualification.
 
+### Observer-relative custody resolver
+
+The additive [custody resolver](sfs/custody.py) selects explicitly admitted local custody claims under consumer-specific policies, checks native instance and pinned bytes, and returns a bound read receipt. Ten focused Linux tests passed, including an actual distinct-device replica recovery. See [scope, architecture and limitations](research/OBSERVER_CUSTODY.md). This is a trusted-caller experiment, not a deployed provider, authenticated access system or V-RAID durability qualification.
+
 ## Architecture and source
 
 - [Candidate architecture and boundaries](architecture/MODEL.md)
