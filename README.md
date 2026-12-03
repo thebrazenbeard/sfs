@@ -70,6 +70,10 @@ The [custody registry](sfs/registry.py) journals admission, relocation and retir
 
 The [current batch interface](research/CURRENT_BATCH.md) binds reads to an exact registry identity, generation and journal commitment. It rejects stale and divergent custody stamps and returns a complete batch or failure. The reference suite now passes 35 tests, including a two-writer race; prior custody and recovery receipts reproduce exactly. Trusted-caller scope only, not authenticated authorization or distributed transaction qualification.
 
+### Paired incident workload
+
+[Incident benchmark](research/INCIDENT_BENCHMARK.md): 256 initial revisions, 336 final, three consumer operations across six phases. Three runs each give 1,152 operations per path. Both protected paths match all expected outcomes and selected claims; the conventional indexed SQL read path is faster in this bounded test. The deliberately unprotected control produces 488 incorrect successes. Shared registry/consumer code and unequal receipt work limit the comparison; no SFS superiority claim.
+
 ## Architecture and source
 
 - [Candidate architecture and boundaries](architecture/MODEL.md)
