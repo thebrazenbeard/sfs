@@ -74,6 +74,10 @@ The [current batch interface](research/CURRENT_BATCH.md) binds reads to an exact
 
 [Incident benchmark](research/INCIDENT_BENCHMARK.md): 256 initial revisions, 336 final, three consumer operations across six phases. Three runs each give 1,152 operations per path. Both protected paths match all expected outcomes and selected claims; the conventional indexed SQL read path is faster in this bounded test. The deliberately unprotected control produces 488 incorrect successes. Shared registry/consumer code and unequal receipt work limit the comparison; no SFS superiority claim.
 
+### Executable counterfactual worlds
+
+A [world laboratory](research/WORLD_LAB.md) reconstructs and compiles competing hypotheses, uses prediction disagreement to choose informative synthetic measurements, and preserves unknown hypotheses across custody disruption. Both protected resolution paths agree. This is an authored scientific-inquiry fixture, not autonomous learning or a demonstrated filesystem advantage.
+
 ## Architecture and source
 
 - [Candidate architecture and boundaries](architecture/MODEL.md)
