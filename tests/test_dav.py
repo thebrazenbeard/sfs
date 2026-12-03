@@ -46,6 +46,20 @@ class DavTests(unittest.TestCase):
         self.assertEqual(self.request('GET','/missing/h.txt')[0],404)
         status,headers,body=self.request('HEAD','/world/a.txt')
         self.assertEqual((status,headers['Content-Length'],body),(200,'5',b''))
+    def test_verified_file_size_and_unavailable_metadata(self):
+        def propstats():
+            status,_,body=self.request('PROPFIND','/world',{'Depth':'1'})
+            self.assertEqual(status,207)
+            rows=ET.fromstring(body).findall('{DAV:}response')
+            file=next(r for r in rows if r.findtext('{DAV:}href')=='/world/a.txt')
+            return {p.findtext('{DAV:}status'):p.find('{DAV:}prop') for p in file.findall('{DAV:}propstat')}
+        self.assertEqual(propstats()['HTTP/1.1 200 OK'].findtext('{DAV:}getcontentlength'),'5')
+        Path(self.claims[0].locator).write_bytes(b'wrong')
+        self.assertEqual(propstats()['HTTP/1.1 200 OK'].findtext('{DAV:}getcontentlength'),'5')
+        Path(self.claims[1].locator).write_bytes(b'wrong')
+        props=propstats()
+        self.assertIsNone(props['HTTP/1.1 200 OK'].find('{DAV:}getcontentlength'))
+        self.assertIsNotNone(props['HTTP/1.1 503 Service Unavailable'].find('{DAV:}getcontentlength'))
     def test_failure_and_reconciliation(self):
         one,two,_=self.claims
         Path(one.locator).write_bytes(b'wrong')

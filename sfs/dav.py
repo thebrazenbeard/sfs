@@ -82,6 +82,19 @@ def make_server(snapshot, registry, policy, expected, port=0):
                 kind=ET.SubElement(prop,'{DAV:}resourcetype')
                 if q in dirs: ET.SubElement(kind,'{DAV:}collection')
                 ET.SubElement(props,'{DAV:}status').text='HTTP/1.1 200 OK'
+                if q in files:
+                    error = None
+                    try:
+                        payloads,_ = registry.resolve_batch(snapshot,(q,),policy,expected)
+                        ET.SubElement(prop,'{DAV:}getcontentlength').text=str(len(payloads[0]))
+                    except Conflict: return self.reply(409)
+                    except PermissionError: error='403 Forbidden'
+                    except (Unresolved,ValueError,OSError): error='503 Service Unavailable'
+                    if error:
+                        failed=ET.SubElement(row,'{DAV:}propstat')
+                        ET.SubElement(ET.SubElement(failed,'{DAV:}prop'),'{DAV:}getcontentlength')
+                        ET.SubElement(failed,'{DAV:}status').text='HTTP/1.1 '+error
+            if registry.stamp()!=expected: return self.reply(409)
             return self.reply(207,ET.tostring(root,encoding='utf-8',xml_declaration=True),'application/xml; charset=utf-8')
 
         def deny(self): return self.reply(405,Allow=ALLOW)

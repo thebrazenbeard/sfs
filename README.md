@@ -80,7 +80,7 @@ A [world laboratory](research/WORLD_LAB.md) reconstructs and compiles competing 
 
 ### Filesystem-facing interface
 
-A [read-only local HTTP/DAV subset](research/DRIVE_INTERFACE.md) now exposes pinned organizational worlds and verified external custody reads to ordinary clients. The reference suite passes 38 tests, and a real curl client retrieved both logical paths. This is an interface prototype, not a native mount, authenticated service or complete WebDAV implementation.
+A [read-only local HTTP/DAV subset](research/DRIVE_INTERFACE.md) now exposes pinned organizational worlds and verified external custody reads to ordinary clients. The reference suite passes 39 tests. A native Windows WebClient UNC probe enumerated two worlds and read two logical files sharing one physical payload, including correct file sizes after a regression fix. This is a read-only interface prototype through an existing redirector, not a qualified drive-letter mount, native disk driver, authenticated service or complete WebDAV implementation.
 
 ## Architecture and source
 
