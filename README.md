@@ -75,3 +75,7 @@ SFS's next practical frontier is a bounded read-only provider interface and a fa
 ## Licensing
 
 Licensing for reuse or distribution remains an owner decision. Public visibility does not itself grant an open-source license.
+
+## Bounded provider follow-up
+
+The candidate [provider interface](sfs/providers.py) resolves pinned content through trusted local-file or content-addressed directory adapters, with explicit byte and attempt limits. See [Experiment 26](research/PROVIDERS.md): both SFS and a conventional manifest resolver matched across ten header-failure cases; sixteen builds succeeded per trial. Run `python -m research.provider_trial` with existing GNU Make and C compiler prerequisites. All 24 local unit tests and the previous four research programs passed. No architectural superiority, authenticated boundary or independent provider failure domain is established.

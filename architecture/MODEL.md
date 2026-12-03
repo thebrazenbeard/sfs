@@ -48,3 +48,7 @@ Use Snapshot.capture and Snapshot.read for the stronger trusted-process snapshot
 ## Portable descriptor and application boundary
 
 The candidate canonical JSON manifest represents a frozen path/reference/digest map independent of current physical locators. Its externally supplied expected hash binds exact descriptor bytes; no authenticated identity, authority, durable history or currentness follows. Keep a separate resolution mapping and legitimate scope. See [Experiment 25](../research/BUILD_TRIAL.md). Explicit dependency closure is not guaranteed by selection. Prefer established staging mechanisms and distinguish pinned copies from live links. Storage adapters should be optional; [StoreOne](../research/STOREONE.md) is a useful precedent, not a required dependency.
+
+## Bounded providers (candidate)
+
+The optional `read_verified` interface preserves the snapshot while attempting interchangeable trusted read-only providers. LocalFiles and CAS are reference adapters, not a service or a sandbox. See [contract and comparative evidence](../research/PROVIDERS.md). A permission denial terminates this resolver; missing, corrupt or oversized data can be followed by another already-authorized provider. Bounds apply to conforming adapters and one call, not hostile providers or wall-clock time. Keep the original Snapshot.read as a weaker compatibility interface. Ordinary verified manifests remain a credible baseline.
