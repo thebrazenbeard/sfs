@@ -1,0 +1,3 @@
+# Research contribution contract
+
+Keep the universal architecture independent of any particular identity or private environment. Do not import proprietary or personal material without explicit rights and publication review. Preserve negative results, exact source and evidence scope. Use small, reproducible experiments and simpler baselines. Treat source, tests, installation, runtime and effects separately. No automatic deployment, external effects, credentials, paid services, or permission changes. Work on branches; review through pull requests. Do not force-push or rewrite evidence. No license grant is implied. Read relevant files before modifying them.
