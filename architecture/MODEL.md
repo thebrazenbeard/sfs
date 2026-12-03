@@ -56,3 +56,7 @@ The optional `read_verified` interface preserves the snapshot while attempting i
 ## Repository-backed realization and retention
 
 Optional Git blob resolution can use an existing object database without a checkout. Preserve the separate SHA-256 payload commitment, trusted locator/scope and explicit retention obligation. An external SFS reference is not a provider-recognized preservation root. See [Experiment 27](../research/GIT_PROVIDER.md) for the actual bundle omission and alternate CAS recovery. No production retention mutation or guarantee is implemented.
+
+## Preservation and functional viability (research)
+
+A logical reference is not a provider-recognized retention root, and a recognized root does not imply inclusion in a selected backup. [Experiment 28](../research/RETENTION_TRIAL.md) demonstrates this using existing Git mechanisms. Distinguish provider graph integrity, declared workspace completeness and execution under a specified environment. A functional viability contract remains exploratory and must not confer authority or mutate retention automatically.
