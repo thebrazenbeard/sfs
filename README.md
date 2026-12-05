@@ -75,3 +75,15 @@ SFS's next practical frontier is a bounded read-only provider interface and a fa
 ## Licensing
 
 Licensing for reuse or distribution remains an owner decision. Public visibility does not itself grant an open-source license.
+
+## Bounded provider follow-up
+
+The candidate [provider interface](sfs/providers.py) resolves pinned content through trusted local-file or content-addressed directory adapters, with explicit byte and attempt limits. See [Experiment 26](research/PROVIDERS.md): both SFS and a conventional manifest resolver matched across ten header-failure cases; sixteen builds succeeded per trial. Run `python -m research.provider_trial` with existing GNU Make and C compiler prerequisites. All 24 local unit tests and the previous four research programs passed. No architectural superiority, authenticated boundary or independent provider failure domain is established.
+
+## Optional Git provider and retention trial
+
+The [Git adapter](sfs/git_provider.py) reads full blob IDs from trusted local SHA-1 Git databases. [Experiment 27](research/GIT_PROVIDER.md) compares ordinary Git and SFS reconstruction from a bundle and demonstrates that an external SFS reference does not preserve an unreachable Git object. Run `python -m research.git_trial` with Git 2.47.3, GNU Make and a C compiler. All 29 unit tests passed, but the older build_trial timed out on this regression rerun and retry; no clean full research regression claim or merge readiness.
+
+## Retention and functional recovery trial
+
+[Experiment 28](research/RETENTION_TRIAL.md) uses ordinary Git retention roots and explicitly selected bundles. Both backups pass Git integrity checks, but only the complete selection contains all five required SFS inputs. An intact workspace also fails under a deliberately unusable compiler configuration. Run `python -m research.retention_trial` with the existing Git and build prerequisites. The timed build diagnostic reproduced the original earlier study output without changing its child timeout or assertions; earlier timeout cause remains unresolved and review hold remains. All 29 unit tests passed; no production retention manager or unique SFS advantage established.
