@@ -1,0 +1,12 @@
+{
+  "rate": {
+    "entity": "rate",
+    "key": "rate",
+    "unit": "USD/hour"
+  },
+  "hours": {
+    "entity": "hours",
+    "key": "hours",
+    "unit": "hour"
+  }
+}
