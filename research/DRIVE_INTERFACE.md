@@ -1,0 +1,37 @@
+# Filesystem-facing read-only interface
+
+The current SFS batch resolver is now exposed through a small local HTTP/DAV subset. The server binds only 127.0.0.1 and accepts an explicitly supplied immutable snapshot, trusted-caller policy and expected custody stamp. GET and HEAD resolve verified bytes directly from current admitted locations. Empty PROPFIND requests at depth 0 or 1 list logical collections and files in reference scope. Discovery is metadata, not proof of content availability. OPTIONS describes the supported methods. Common mutation methods return 405. Unknown and out-of-reference-scope paths return 404, stale custody state 409, and unresolved or corrupt admitted content 503. No automatic refresh of expected state occurs.
+
+Run from the repository root:
+
+    python -B -m unittest discover -s tests -p test_dav.py -v
+    python -B -m unittest discover -s tests -v
+
+Three focused tests failed against a stub with HTTP 501 and then passed unchanged. The full reference suite passed 38/38 on Linux. The first failed assertions cover initial reads and write refusal; later assertions are not separately red-first. A separate curl client successfully retrieved both logical paths and listed both worlds through the live disposable loopback server. Tests exercise fallback after corruption, total unavailability, explicit custody reconciliation and server rebind, hidden references, invalid path requests and mutation refusal. Source blob a0e6873c1034ad24bd535b2d5cbdceaa1d4a9319 and test blob 81693fd7750b0193cd2769c6a454c24f159c0393 identify the tested files.
+
+## Scope and outstanding work
+
+This is not a mounted filesystem, complete WebDAV implementation, native image driver, authentication boundary or production HTTP service. Use only trusted disposable or public fixtures: any local process can connect. It does not support arbitrary PROPFIND property bodies, range reads, write semantics, application-compatible native handles, or a comprehensive protocol/security/error-handling audit. A stale expected stamp requires explicit rebind; listing and subsequent retrieval are not one atomic operation. No native Windows or Linux mount was tested; the isolated environment has no FUSE device. No Lappy installation or host mutation occurred. The separate portable-image candidate was inspected but not combined or changed. Next qualify an existing native filesystem adapter on an authorized host and connect the independently versioned workspace/catalog and custody contracts; preserve the conventional baseline and performance profiling obligations.
+
+## Native Windows file-client qualification (follow-up)
+
+On Windows with the existing WebClient service running, a bounded native UNC probe of the preceding exact source retrieved a verified file through the WebDAV redirector. A second probe enumerated two logical worlds and retrieved both aliases to one physical payload, but Windows reported zero-byte file metadata. This was a real interoperability defect: the original PROPFIND response lacked content length.
+
+The new interface provides getcontentlength only after successful pinned-content resolution. If admitted bytes cannot be verified it reports that property as unavailable (503), rather than inventing a size; permission denial is 403 and stale registry state is 409. The listing metadata remains distinct from any later file read. The new regression failed on the missing length and passed unchanged after the fix; all 39 reference tests passed on Linux. Reproducible native probe:
+
+    py -3.14 -B -m research.windows_native_probe
+
+Run only on Windows with an already available WebClient, in an authorized local development context. It creates only disposable synthetic files, binds an ephemeral loopback port, and uses a bounded separate Python process with native Path.iterdir, stat and read_bytes on the UNC namespace. On the tested Windows host, both directories listed correctly, both 23-byte logical files reported size 23 and returned the same exact bytes, and HTTP traces confirmed a successful GET for each path. The probe exited 0; temporary fixture and source directories were removed. It does not map a drive letter, alter services, install a driver or use private data. These results establish native client access through an existing redirector, not native SFS block format or general mount qualification. No Explorer GUI, read-after-revocation under client caching, write access, full Windows suite or independent review is claimed. Directory metadata currently resolves entire bounded file contents to verify length, which introduces read amplification and potentially costly journal replay; measure this before any production use. A future revision-bound verified size commitment may avoid redundant reads. Do not expose this trusted local prototype to untrusted clients.
+
+
+## Temporary mapped-drive qualification (follow-up)
+
+The existing Windows WebClient redirector also supports two simultaneous temporary network drive-letter mappings to different SFS worlds. A disposable test used the standard Windows WNetAddConnection2W interface with CONNECT_TEMPORARY and no supplied credentials. Drive letters were selected only after checking the current logical-drive mask and existing network connections, and each mapping was checked immediately before creation and read back after success. Each world listed a different filename and both files returned the exact same 36-byte physical source payload. No source copy was made for either organizational view. An additional separate ordinary Python process in the same logon session independently enumerated, obtained metadata and read both mapped files, matching the parent process results. The HTTP trace includes successful GET requests for both virtual paths; subsequent child reads may be served by the Windows cache.
+
+Run the exact reproducible probe only on an authorized Windows development host with an already available WebClient:
+
+    py -3.14 -B -m research.windows_mapped_probe
+
+The first invocation failed before executing any mapping due to a Python quoting error. Corrected execution and the subsequent exact standalone-probe run both succeeded, using synthetic data and an ephemeral loopback port. The standalone probe has Git blob identity 00c650ecc27b2dbd2d1f6a6be2d1ea5e448ea0a8. Both mappings were cancelled without force after confirming the recorded remote targets, and both letters were verified free again. The temporary fixture and source directories were removed; the service was not installed or reconfigured. The unchanged Linux reference suite passes 39/39.
+
+This demonstrates an OS-visible read-only network-drive realization in one Windows logon session, not a native SFS disk format, persistent mounted volume, GUI or cross-session qualification. No Explorer screenshot, authenticated access, actual write semantics, cache invalidation guarantees, crash cleanup guarantee or comprehensive WebDAV conformance is established. The probe uses a trusted fixture only, and a local process could still access its unauthenticated endpoint during execution. Abnormal termination could leave temporary mappings until they are explicitly reconciled or the logon session ends. Do not use the probe with private data or on a shared session without appropriate authorization. Future work must separate trusted metadata commitments from expensive content reads, implement explicit edit semantics, and integrate the portable image and external custody candidates without weakening authority or recovery boundaries.

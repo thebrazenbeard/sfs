@@ -54,6 +54,38 @@ Fresh local verification on Python 3.13.5, Linux: all 16 unit tests passed, all 
 
 These are bounded observations, not general performance, security or architectural-superiority claims. Earlier exploratory studies are inventoried in [evidence and reproducibility](research/EVIDENCE.md); their original private records are not included.
 
+### External custody follow-up
+
+A bounded [external custody experiment](research/EXTERNAL_CUSTODY.md) demonstrates stable logical manifests over relocated files using the existing snapshot reader and an ordinary SQLite locator list. Fifteen assertions passed in three matching local runs; identical-byte misattribution remains undetected. This is not automatic custody tracking, authenticated identity, or distributed recovery qualification.
+
+### Observer-relative custody resolver
+
+The additive [custody resolver](sfs/custody.py) selects explicitly admitted local custody claims under consumer-specific policies, checks native instance and pinned bytes, and returns a bound read receipt. Ten focused Linux tests passed, including an actual distinct-device replica recovery. See [scope, architecture and limitations](research/OBSERVER_CUSTODY.md). This is a trusted-caller experiment, not a deployed provider, authenticated access system or V-RAID durability qualification.
+
+### Persistent custody and functional recovery
+
+The [custody registry](sfs/registry.py) journals admission, relocation and retirement independently of world manifests. [A functional recovery trial](research/FUNCTIONAL_RECOVERY.md) executes three calculations across five custody conditions. The 30 reference unit tests pass; the prior custody trial reproduces exactly. An ordinary locator baseline matches all new results. No authenticated admission, distributed durability or automatic discovery is claimed.
+
+### Current-state batch resolution
+
+The [current batch interface](research/CURRENT_BATCH.md) binds reads to an exact registry identity, generation and journal commitment. It rejects stale and divergent custody stamps and returns a complete batch or failure. The reference suite now passes 35 tests, including a two-writer race; prior custody and recovery receipts reproduce exactly. Trusted-caller scope only, not authenticated authorization or distributed transaction qualification.
+
+### Paired incident workload
+
+[Incident benchmark](research/INCIDENT_BENCHMARK.md): 256 initial revisions, 336 final, three consumer operations across six phases. Three runs each give 1,152 operations per path. Both protected paths match all expected outcomes and selected claims; the conventional indexed SQL read path is faster in this bounded test. The deliberately unprotected control produces 488 incorrect successes. Shared registry/consumer code and unequal receipt work limit the comparison; no SFS superiority claim.
+
+### Executable counterfactual worlds
+
+A [world laboratory](research/WORLD_LAB.md) reconstructs and compiles competing hypotheses, uses prediction disagreement to choose informative synthetic measurements, and preserves unknown hypotheses across custody disruption. Both protected resolution paths agree. This is an authored scientific-inquiry fixture, not autonomous learning or a demonstrated filesystem advantage.
+
+### Filesystem-facing interface
+
+A [read-only local HTTP/DAV subset](research/DRIVE_INTERFACE.md) now exposes pinned organizational worlds and verified external custody reads to ordinary clients. The reference suite passes 39 tests. A native Windows WebClient UNC probe enumerated two worlds and read two logical files sharing one physical payload, including correct file sizes after a regression fix. A subsequent Windows test temporarily mapped two separate drive letters to distinct organizational worlds, each reading the same physical source payload. A separate process verified both mappings, and both mappings were removed and checked afterward. This qualifies a bounded read-only Windows network-drive realization, not a persistent mount, native SFS disk driver, authenticated service or complete WebDAV implementation.
+
+### Matched-receipt follow-up
+
+[Selective replay and matched verification](research/MATCHED_RECEIPTS.md): four runs retained identical outcomes and successful receipts while reducing median p95 from 4.086 ms to 2.854 ms versus full replay (matched SQL 3.1665 ms). The reference suite has 42 passing tests. This is bounded optimization evidence, not a unique architectural advantage; full-history hashing and global stale-state rejection remain.
+
 ## Architecture and source
 
 - [Candidate architecture and boundaries](architecture/MODEL.md)
